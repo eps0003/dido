@@ -1,4 +1,4 @@
-import { IO, MapIO } from "../types";
+import { IO, MapIO } from "../index";
 
 export function map<Input, Output>(
   module: MapIO<Input, Output>

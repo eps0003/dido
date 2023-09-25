@@ -1,4 +1,4 @@
-import { IO } from "../types";
+import { IO } from "../index";
 
 export function pairwise<Input, Output>(
   module: IO<Input, Output>

@@ -1,4 +1,4 @@
-import { IO, IO2 } from "../types";
+import { IO, IO2 } from "../index";
 
 export function retry<Input, Output>(props: {
   module: IO<Input, Output>;

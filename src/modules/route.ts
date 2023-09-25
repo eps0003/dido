@@ -1,4 +1,4 @@
-import { IO } from "../types";
+import { IO } from "../index";
 
 export function route<Input, Output extends Input>(props: {
   predicate: IO<Input, boolean>;
