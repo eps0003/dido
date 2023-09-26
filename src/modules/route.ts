@@ -1,17 +1,19 @@
 import { IO } from "../index";
 
-export function route<Input, Output extends Input>(props: {
-  predicate: IO<Input, boolean>;
-  onTrue: IO<Input, Output>;
-}): IO<Input, Output>;
-export function route<Input, Output extends Input>(props: {
-  predicate: IO<Input, boolean>;
-  onFalse: IO<Input, Output>;
-}): IO<Input, Output>;
 export function route<Input, Output>(props: {
   predicate: IO<Input, boolean>;
   onTrue: IO<Input, Output>;
   onFalse: IO<Input, Output>;
+}): IO<Input, Output>;
+export function route<Input, Output extends Input>(props: {
+  predicate: IO<Input, boolean>;
+  onTrue: IO<Input, Output>;
+  onFalse?: IO<Input, Output>;
+}): IO<Input, Output>;
+export function route<Input, Output extends Input>(props: {
+  predicate: IO<Input, boolean>;
+  onFalse: IO<Input, Output>;
+  onTrue?: IO<Input, Output>;
 }): IO<Input, Output>;
 
 export function route<Input, Output>(props: {

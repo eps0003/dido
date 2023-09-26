@@ -1,7 +1,7 @@
-import { IO, MapIO, map, pipe } from "../index";
+import { ArrayIO, IO, map, pipe } from "../index";
 
 export function routeMany<Input, Output, Group extends string>(
-  grouping: MapIO<Input, Group>,
+  grouping: ArrayIO<Input, Group>,
   routes: Record<Group, IO<Input, Output>>
 ): IO<Input[], Output[]> {
   return async (input) => {

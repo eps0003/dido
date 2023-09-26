@@ -1,5 +1,20 @@
 import { IO } from "../index";
 
+/**
+ * Processes modules in parallel, returning the output of all modules.
+ *
+ * @param modules Modules to process
+ * @returns Array of module outputs
+ * @example
+ *
+ * const double = (input: number) => input * 2;
+ * const halve = (input: number) => input / 2;
+ * const stringify = (input: number) => input.toString();
+ *
+ * const pipeline = branch(double, halve, stringify);
+ *
+ * await pipeline(4); // [ 8, 2, '4' ]
+ */
 export function branch<Input, T1, T2, T3, T4, T5, T6, T7, T8>(
   f1: IO<Input, T1>,
   f2: IO<Input, T2>,
@@ -50,8 +65,6 @@ export function branch<Input, T1, T2>(
   f1: IO<Input, T1>,
   f2: IO<Input, T2>
 ): IO<Input, [T1, T2]>;
-export function branch<Input, T1>(f1: IO<Input, T1>): IO<Input, [T1]>;
-export function branch<Input>(): IO<Input, []>;
 
 export function branch(
   ...modules: IO<unknown, unknown>[]
