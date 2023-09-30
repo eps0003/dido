@@ -15,57 +15,174 @@ import { IO } from "../index";
  *
  * await pipeline(4); // [ 8, 2, '4' ]
  */
-export function branch<Input, T1, T2, T3, T4, T5, T6, T7, T8>(
-  f1: IO<Input, T1>,
-  f2: IO<Input, T2>,
-  f3: IO<Input, T3>,
-  f4: IO<Input, T4>,
-  f5: IO<Input, T5>,
-  f6: IO<Input, T6>,
-  f7: IO<Input, T7>,
-  f8: IO<Input, T8>,
+export function branch<Input, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P>(
+  a: IO<Input, A>,
+  b: IO<Input, B>,
+  c: IO<Input, C>,
+  d: IO<Input, D>,
+  e: IO<Input, E>,
+  f: IO<Input, F>,
+  g: IO<Input, G>,
+  h: IO<Input, H>,
+  i: IO<Input, I>,
+  j: IO<Input, J>,
+  k: IO<Input, K>,
+  l: IO<Input, L>,
+  m: IO<Input, M>,
+  n: IO<Input, N>,
+  o: IO<Input, O>,
+  p: IO<Input, P>,
   ...fn: IO<Input, unknown>[]
-): IO<Input, [T1, T2, T3, T4, T5, T6, T7, T8, ...unknown[]]>;
-export function branch<Input, T1, T2, T3, T4, T5, T6, T7>(
-  f1: IO<Input, T1>,
-  f2: IO<Input, T2>,
-  f3: IO<Input, T3>,
-  f4: IO<Input, T4>,
-  f5: IO<Input, T5>,
-  f6: IO<Input, T6>,
-  f7: IO<Input, T7>
-): IO<Input, [T1, T2, T3, T4, T5, T6, T7]>;
-export function branch<Input, T1, T2, T3, T4, T5, T6>(
-  f1: IO<Input, T1>,
-  f2: IO<Input, T2>,
-  f3: IO<Input, T3>,
-  f4: IO<Input, T4>,
-  f5: IO<Input, T5>,
-  f6: IO<Input, T6>
-): IO<Input, [T1, T2, T3, T4, T5, T6]>;
-export function branch<Input, T1, T2, T3, T4, T5>(
-  f1: IO<Input, T1>,
-  f2: IO<Input, T2>,
-  f3: IO<Input, T3>,
-  f4: IO<Input, T4>,
-  f5: IO<Input, T5>
-): IO<Input, [T1, T2, T3, T4, T5]>;
-export function branch<Input, T1, T2, T3, T4>(
-  f1: IO<Input, T1>,
-  f2: IO<Input, T2>,
-  f3: IO<Input, T3>,
-  f4: IO<Input, T4>
-): IO<Input, [T1, T2, T3, T4]>;
-export function branch<Input, T1, T2, T3>(
-  f1: IO<Input, T1>,
-  f2: IO<Input, T2>,
-  f3: IO<Input, T3>
-): IO<Input, [T1, T2, T3]>;
-export function branch<Input, T1, T2>(
-  f1: IO<Input, T1>,
-  f2: IO<Input, T2>
-): IO<Input, [T1, T2]>;
-export function branch<Input, T1>(f1: IO<Input, T1>): IO<Input, [T1]>;
+): IO<Input, [A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, ...unknown[]]>;
+export function branch<Input, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O>(
+  a: IO<Input, A>,
+  b: IO<Input, B>,
+  c: IO<Input, C>,
+  d: IO<Input, D>,
+  e: IO<Input, E>,
+  f: IO<Input, F>,
+  g: IO<Input, G>,
+  h: IO<Input, H>,
+  i: IO<Input, I>,
+  j: IO<Input, J>,
+  k: IO<Input, K>,
+  l: IO<Input, L>,
+  m: IO<Input, M>,
+  n: IO<Input, N>,
+  o: IO<Input, O>
+): IO<Input, [A, B, C, D, E, F, G, H, I, J, K, L, M, N, O]>;
+export function branch<Input, A, B, C, D, E, F, G, H, I, J, K, L, M, N>(
+  a: IO<Input, A>,
+  b: IO<Input, B>,
+  c: IO<Input, C>,
+  d: IO<Input, D>,
+  e: IO<Input, E>,
+  f: IO<Input, F>,
+  g: IO<Input, G>,
+  h: IO<Input, H>,
+  i: IO<Input, I>,
+  j: IO<Input, J>,
+  k: IO<Input, K>,
+  l: IO<Input, L>,
+  m: IO<Input, M>,
+  n: IO<Input, N>
+): IO<Input, [A, B, C, D, E, F, G, H, I, J, K, L, M, N]>;
+export function branch<Input, A, B, C, D, E, F, G, H, I, J, K, L, M>(
+  a: IO<Input, A>,
+  b: IO<Input, B>,
+  c: IO<Input, C>,
+  d: IO<Input, D>,
+  e: IO<Input, E>,
+  f: IO<Input, F>,
+  g: IO<Input, G>,
+  h: IO<Input, H>,
+  i: IO<Input, I>,
+  j: IO<Input, J>,
+  k: IO<Input, K>,
+  l: IO<Input, L>,
+  m: IO<Input, M>
+): IO<Input, [A, B, C, D, E, F, G, H, I, J, K, L, M]>;
+export function branch<Input, A, B, C, D, E, F, G, H, I, J, K, L>(
+  a: IO<Input, A>,
+  b: IO<Input, B>,
+  c: IO<Input, C>,
+  d: IO<Input, D>,
+  e: IO<Input, E>,
+  f: IO<Input, F>,
+  g: IO<Input, G>,
+  h: IO<Input, H>,
+  i: IO<Input, I>,
+  j: IO<Input, J>,
+  k: IO<Input, K>,
+  l: IO<Input, L>
+): IO<Input, [A, B, C, D, E, F, G, H, I, J, K, L]>;
+export function branch<Input, A, B, C, D, E, F, G, H, I, J, K>(
+  a: IO<Input, A>,
+  b: IO<Input, B>,
+  c: IO<Input, C>,
+  d: IO<Input, D>,
+  e: IO<Input, E>,
+  f: IO<Input, F>,
+  g: IO<Input, G>,
+  h: IO<Input, H>,
+  i: IO<Input, I>,
+  j: IO<Input, J>,
+  k: IO<Input, K>
+): IO<Input, [A, B, C, D, E, F, G, H, I, J, K]>;
+export function branch<Input, A, B, C, D, E, F, G, H, I, J>(
+  a: IO<Input, A>,
+  b: IO<Input, B>,
+  c: IO<Input, C>,
+  d: IO<Input, D>,
+  e: IO<Input, E>,
+  f: IO<Input, F>,
+  g: IO<Input, G>,
+  h: IO<Input, H>,
+  i: IO<Input, I>,
+  j: IO<Input, J>
+): IO<Input, [A, B, C, D, E, F, G, H, I, J]>;
+export function branch<Input, A, B, C, D, E, F, G, H, I>(
+  a: IO<Input, A>,
+  b: IO<Input, B>,
+  c: IO<Input, C>,
+  d: IO<Input, D>,
+  e: IO<Input, E>,
+  f: IO<Input, F>,
+  g: IO<Input, G>,
+  h: IO<Input, H>,
+  i: IO<Input, I>
+): IO<Input, [A, B, C, D, E, F, G, H, I]>;
+export function branch<Input, A, B, C, D, E, F, G, H>(
+  a: IO<Input, A>,
+  b: IO<Input, B>,
+  c: IO<Input, C>,
+  d: IO<Input, D>,
+  e: IO<Input, E>,
+  f: IO<Input, F>,
+  g: IO<Input, G>,
+  h: IO<Input, H>
+): IO<Input, [A, B, C, D, E, F, G, H]>;
+export function branch<Input, A, B, C, D, E, F, G>(
+  a: IO<Input, A>,
+  b: IO<Input, B>,
+  c: IO<Input, C>,
+  d: IO<Input, D>,
+  e: IO<Input, E>,
+  f: IO<Input, F>,
+  g: IO<Input, G>
+): IO<Input, [A, B, C, D, E, F, G]>;
+export function branch<Input, A, B, C, D, E, F>(
+  a: IO<Input, A>,
+  b: IO<Input, B>,
+  c: IO<Input, C>,
+  d: IO<Input, D>,
+  e: IO<Input, E>,
+  f: IO<Input, F>
+): IO<Input, [A, B, C, D, E, F]>;
+export function branch<Input, A, B, C, D, E>(
+  a: IO<Input, A>,
+  b: IO<Input, B>,
+  c: IO<Input, C>,
+  d: IO<Input, D>,
+  e: IO<Input, E>
+): IO<Input, [A, B, C, D, E]>;
+export function branch<Input, A, B, C, D>(
+  a: IO<Input, A>,
+  b: IO<Input, B>,
+  c: IO<Input, C>,
+  d: IO<Input, D>
+): IO<Input, [A, B, C, D]>;
+export function branch<Input, A, B, C>(
+  a: IO<Input, A>,
+  b: IO<Input, B>,
+  c: IO<Input, C>
+): IO<Input, [A, B, C]>;
+export function branch<Input, A, B>(
+  a: IO<Input, A>,
+  b: IO<Input, B>
+): IO<Input, [A, B]>;
+export function branch<Input, A>(a: IO<Input, A>): IO<Input, [A]>;
+export function branch<Input>(): IO<Input, []>;
 export function branch<Input, T>(...fn: IO<Input, T>[]): IO<Input, T[]>;
 
 export function branch(

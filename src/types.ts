@@ -12,5 +12,3 @@ type KeepOptional<T> = {
 export type OptionalProps<T> = {
   [K in keyof T as K extends KeepOptional<T>[keyof T] ? K : never]-?: T[K];
 };
-
-export type LogSeverity = "debug" | "info" | "log" | "error";
