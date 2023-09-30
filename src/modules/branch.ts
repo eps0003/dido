@@ -66,7 +66,7 @@ export function branch<Input, T1, T2>(
   f2: IO<Input, T2>
 ): IO<Input, [T1, T2]>;
 export function branch<Input, T1>(f1: IO<Input, T1>): IO<Input, [T1]>;
-export function branch<Input>(): IO<Input, []>;
+export function branch<Input, T>(...fn: IO<Input, T>[]): IO<Input, T[]>;
 
 export function branch(
   ...modules: IO<unknown, unknown>[]

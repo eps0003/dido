@@ -6,7 +6,7 @@ export function retry<Input, Output>(props: {
   module: IO<Input, Output>;
   maxRetries?: IO<Input, number>;
   retryAllErrors?: IO<Input, boolean>;
-  onRetry?: IO<[input: Input, error: unknown, retries: number], unknown>;
+  onRetry?: IO<[input: Input, error: unknown, retries: number], Input>;
 }): IO<Input, Output> {
   return async (input) => {
     let retries = 0;
@@ -34,7 +34,7 @@ export function retry<Input, Output>(props: {
         }
 
         if (props.onRetry) {
-          await props.onRetry([input, error, retries]);
+          input = await props.onRetry([input, error, retries]);
         }
       }
     }

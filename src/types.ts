@@ -1,10 +1,6 @@
-type BaseIO<T extends unknown[], Output> = (
-  ...args: T
-) => Output | Promise<Output>;
+export type IO<Input, Output> = (input: Input) => Output | Promise<Output>;
 
-export type IO<Input, Output> = BaseIO<[input: Input], Output>;
-
-export type ArrayIO<Input, Output> = BaseIO<
+export type ArrayIO<Input, Output> = IO<
   [value: Input, index: number, array: Input[]],
   Output
 >;

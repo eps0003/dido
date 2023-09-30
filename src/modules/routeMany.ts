@@ -7,7 +7,7 @@ export function routeMany<Input, Output, Group extends string>(
   return async (input) => {
     return pipe(
       map(grouping),
-      map((group, index) => routes[group](input[index]))
+      map(([group, index]) => routes[group](input[index]))
     )(input);
   };
 }

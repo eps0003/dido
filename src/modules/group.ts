@@ -1,7 +1,7 @@
-import { IO, map } from "../index";
+import { ArrayIO, IO, map } from "../index";
 
 export function group<Input, Group extends string>(
-  grouping: IO<Input, Group | Group[]>
+  grouping: ArrayIO<Input, Group | Group[]>
 ): IO<Input[], Record<Group, Input[]>> {
   return async (input) => {
     const output: Record<string, Input[]> = {};

@@ -20,7 +20,7 @@ export function forEach<Input>(
   module: ArrayIO<Input, unknown>
 ): IO<Input[], Input[]> {
   return async (input) => {
-    const promises = input.map(module);
+    const promises = input.map((v, i, a) => module([v, i, a]));
     await Promise.all(promises);
     return input;
   };
