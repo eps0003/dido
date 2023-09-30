@@ -1,4 +1,5 @@
 export * from "./modules/assert";
+export * from "./modules/assertMany";
 export * from "./modules/branch";
 export * from "./modules/catchError";
 export * from "./modules/consoleLog";
