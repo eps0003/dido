@@ -1,15 +1,16 @@
 import { IO } from "../index";
 
-export function loopWhile<Input>(props: {
-  predicate: IO<Input, boolean>;
+export function loop<Input>(props: {
+  predicate: IO<[input: Input, iterations: number], boolean>;
   onLoop?: IO<[input: Input, iterations: number], Input>;
 }): IO<Input, Input> {
   return async (input) => {
     let iterations = 0;
 
-    while (await props.predicate(input)) {
+    while (await props.predicate([input, iterations])) {
       if (props.onLoop) {
-        input = await props.onLoop([input, ++iterations]);
+        input = await props.onLoop([input, iterations]);
+        iterations++;
       }
     }
 

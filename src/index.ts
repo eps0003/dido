@@ -12,7 +12,7 @@ export * from "./modules/group";
 export * from "./modules/identity";
 export * from "./modules/isJson";
 export * from "./modules/literal";
-export * from "./modules/loopWhile";
+export * from "./modules/loop";
 export * from "./modules/map";
 export * from "./modules/not";
 export * from "./modules/pipe";
