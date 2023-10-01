@@ -1,5 +1,4 @@
 export * from "./modules/assert";
-export * from "./modules/assertMany";
 export * from "./modules/branch";
 export * from "./modules/catchError";
 export * from "./modules/consoleLog";
@@ -15,9 +14,7 @@ export * from "./modules/isJson";
 export * from "./modules/literal";
 export * from "./modules/loopWhile";
 export * from "./modules/map";
-export * from "./modules/mediate";
 export * from "./modules/not";
-export * from "./modules/pairwise";
 export * from "./modules/pipe";
 export * from "./modules/retry";
 export * from "./modules/reverse";

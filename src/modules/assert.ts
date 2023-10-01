@@ -1,30 +1,20 @@
-import { IO, identity, route, throwError } from "../index";
+import { IO } from "../index";
 
-/**
- * Throws an error if the assertion is false. Returns the input if the assertion is true.
- *
- * @param assertion Boolean assertion which determines if an error is thrown
- * @param error Error to throw
- * @returns Input if the assertion is true
- * @throws Error if the assertion is false
- * @example
- *
- * const assertion = identity();
- * const error = literal(new Error("Assertion failed!"));
- *
- * const pipeline = assert(assertion, error);
- *
- * await pipeline(true); // true
- * await pipeline(false); // Error: Assertion failed!
- *
- */
+export type Assertion<Input> = {
+  assertion: IO<Input, boolean>;
+  error: IO<Input, unknown>;
+};
+
 export function assert<Input>(
-  assertion: IO<Input, boolean>,
-  error: IO<Input, unknown>
+  ...assertions: Assertion<Input>[]
 ): IO<Input, Input> {
-  return route({
-    predicate: assertion,
-    onTrue: identity(),
-    onFalse: throwError(error),
-  });
+  return async (input) => {
+    const promises = assertions.map((x) => x.assertion(input));
+    const results = await Promise.all(promises);
+    const assertion = assertions.find((x, i) => !results[i]);
+    if (assertion) {
+      throw await assertion.error(input);
+    }
+    return input;
+  };
 }
