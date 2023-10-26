@@ -22,6 +22,7 @@ export * from "./modules/route";
 export * from "./modules/routeMany";
 export * from "./modules/some";
 export * from "./modules/throwError";
+export * from "./modules/validate";
 export * from "./modules/wait";
 export * from "./modules/writeFile";
 export * from "./types";
