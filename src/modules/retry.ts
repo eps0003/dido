@@ -11,7 +11,7 @@ export function retry<Input, Output>(props: {
   return async (input) => {
     let retries = 0;
     let maxRetries = 3;
-    let retryAllErrors = false;
+    let retryAllErrors = true;
 
     while (true) {
       try {
