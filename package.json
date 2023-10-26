@@ -34,8 +34,5 @@
   ],
   "devDependencies": {
     "@types/node": "^20.6.3"
-  },
-  "peerDependencies": {
-    "valibot": "^0.17.0"
   }
 }
