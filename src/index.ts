@@ -16,6 +16,7 @@ export * from "./modules/loop";
 export * from "./modules/map";
 export * from "./modules/not";
 export * from "./modules/pipe";
+export * from "./modules/pipedBranch";
 export * from "./modules/retry";
 export * from "./modules/reverse";
 export * from "./modules/route";

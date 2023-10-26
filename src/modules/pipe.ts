@@ -1,4 +1,4 @@
-import { IO, literal } from "../index";
+import { IO } from "../index";
 
 export function pipe<A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, Z>(
   ...modules: [
