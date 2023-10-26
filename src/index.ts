@@ -21,6 +21,8 @@ export * from "./modules/retry";
 export * from "./modules/reverse";
 export * from "./modules/route";
 export * from "./modules/routeMany";
+export * from "./modules/sequentialFork";
+export * from "./modules/sequentialBranch";
 export * from "./modules/some";
 export * from "./modules/throwError";
 export * from "./modules/validate";
