@@ -1,14 +1,12 @@
-import { IO, branch, literal, pipe } from "../index";
+import { IO, branch, literal } from "../index";
 
 export function fetch<Input>(
   request: IO<Input, RequestInfo>,
   options: IO<Input, RequestInit | undefined> = literal(undefined)
 ): IO<Input, [response: Response, input: Input]> {
   return async (input) => {
-    return pipe(
-      branch(request, options),
-      ([req, opt]) => global.fetch(req, opt),
-      (res): [Response, Input] => [res, input]
-    )(input);
+    const [req, opt] = await branch(request, options)(input);
+    const res = await global.fetch(req, opt);
+    return [res, input];
   };
 }

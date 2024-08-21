@@ -1,4 +1,4 @@
-import { IO, fork, identity, pipe } from "../index";
+import { IO, identity } from "../index";
 
 /**
  * Logs the result of the module to the console if specified, otherwise logs the input to the console.
@@ -20,5 +20,8 @@ import { IO, fork, identity, pipe } from "../index";
 export function consoleLog<Input>(
   message: IO<Input, unknown> = identity()
 ): IO<Input, Input> {
-  return fork(pipe(message, console.log));
+  return async (input) => {
+    console.log(await message(input));
+    return input;
+  };
 }

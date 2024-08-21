@@ -5,9 +5,9 @@ export function routeMany<Input, Output, Group extends string>(
   routes: Record<Group, IO<Input, Output>>
 ): IO<Input[], Output[]> {
   return async (input) => {
-    return pipe(
-      map(grouping),
-      map(([group, index]) => routes[group](input[index]))
-    )(input);
+    const groups = await map(grouping)(input);
+    return await map<Group, Output>(([group, index]) =>
+      routes[group](input[index])
+    )(groups);
   };
 }
