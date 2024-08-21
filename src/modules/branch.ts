@@ -1,5 +1,12 @@
 import { IO } from "../index";
 
+export type Branch<Input, Outputs extends unknown[]> = Outputs extends [
+  infer Output,
+  ...infer Rest
+]
+  ? [IO<Input, Output>, ...Branch<Input, Rest>]
+  : [];
+
 /**
  * Processes modules in parallel, returning the output of all modules.
  *
@@ -11,185 +18,16 @@ import { IO } from "../index";
  * const halve = (input: number) => input / 2;
  * const stringify = (input: number) => input.toString();
  *
- * const pipeline = branch(double, halve, stringify);
+ * const pipeline = branch<number, [number, number, string]>([double, halve, stringify]);
  *
  * await pipeline(4); // [ 8, 2, '4' ]
  */
-export function branch<Input, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>,
-  e: IO<Input, E>,
-  f: IO<Input, F>,
-  g: IO<Input, G>,
-  h: IO<Input, H>,
-  i: IO<Input, I>,
-  j: IO<Input, J>,
-  k: IO<Input, K>,
-  l: IO<Input, L>,
-  m: IO<Input, M>,
-  n: IO<Input, N>,
-  o: IO<Input, O>,
-  p: IO<Input, P>,
-  ...fn: IO<Input, unknown>[]
-): IO<Input, [A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, ...unknown[]]>;
-export function branch<Input, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>,
-  e: IO<Input, E>,
-  f: IO<Input, F>,
-  g: IO<Input, G>,
-  h: IO<Input, H>,
-  i: IO<Input, I>,
-  j: IO<Input, J>,
-  k: IO<Input, K>,
-  l: IO<Input, L>,
-  m: IO<Input, M>,
-  n: IO<Input, N>,
-  o: IO<Input, O>
-): IO<Input, [A, B, C, D, E, F, G, H, I, J, K, L, M, N, O]>;
-export function branch<Input, A, B, C, D, E, F, G, H, I, J, K, L, M, N>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>,
-  e: IO<Input, E>,
-  f: IO<Input, F>,
-  g: IO<Input, G>,
-  h: IO<Input, H>,
-  i: IO<Input, I>,
-  j: IO<Input, J>,
-  k: IO<Input, K>,
-  l: IO<Input, L>,
-  m: IO<Input, M>,
-  n: IO<Input, N>
-): IO<Input, [A, B, C, D, E, F, G, H, I, J, K, L, M, N]>;
-export function branch<Input, A, B, C, D, E, F, G, H, I, J, K, L, M>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>,
-  e: IO<Input, E>,
-  f: IO<Input, F>,
-  g: IO<Input, G>,
-  h: IO<Input, H>,
-  i: IO<Input, I>,
-  j: IO<Input, J>,
-  k: IO<Input, K>,
-  l: IO<Input, L>,
-  m: IO<Input, M>
-): IO<Input, [A, B, C, D, E, F, G, H, I, J, K, L, M]>;
-export function branch<Input, A, B, C, D, E, F, G, H, I, J, K, L>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>,
-  e: IO<Input, E>,
-  f: IO<Input, F>,
-  g: IO<Input, G>,
-  h: IO<Input, H>,
-  i: IO<Input, I>,
-  j: IO<Input, J>,
-  k: IO<Input, K>,
-  l: IO<Input, L>
-): IO<Input, [A, B, C, D, E, F, G, H, I, J, K, L]>;
-export function branch<Input, A, B, C, D, E, F, G, H, I, J, K>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>,
-  e: IO<Input, E>,
-  f: IO<Input, F>,
-  g: IO<Input, G>,
-  h: IO<Input, H>,
-  i: IO<Input, I>,
-  j: IO<Input, J>,
-  k: IO<Input, K>
-): IO<Input, [A, B, C, D, E, F, G, H, I, J, K]>;
-export function branch<Input, A, B, C, D, E, F, G, H, I, J>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>,
-  e: IO<Input, E>,
-  f: IO<Input, F>,
-  g: IO<Input, G>,
-  h: IO<Input, H>,
-  i: IO<Input, I>,
-  j: IO<Input, J>
-): IO<Input, [A, B, C, D, E, F, G, H, I, J]>;
-export function branch<Input, A, B, C, D, E, F, G, H, I>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>,
-  e: IO<Input, E>,
-  f: IO<Input, F>,
-  g: IO<Input, G>,
-  h: IO<Input, H>,
-  i: IO<Input, I>
-): IO<Input, [A, B, C, D, E, F, G, H, I]>;
-export function branch<Input, A, B, C, D, E, F, G, H>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>,
-  e: IO<Input, E>,
-  f: IO<Input, F>,
-  g: IO<Input, G>,
-  h: IO<Input, H>
-): IO<Input, [A, B, C, D, E, F, G, H]>;
-export function branch<Input, A, B, C, D, E, F, G>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>,
-  e: IO<Input, E>,
-  f: IO<Input, F>,
-  g: IO<Input, G>
-): IO<Input, [A, B, C, D, E, F, G]>;
-export function branch<Input, A, B, C, D, E, F>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>,
-  e: IO<Input, E>,
-  f: IO<Input, F>
-): IO<Input, [A, B, C, D, E, F]>;
-export function branch<Input, A, B, C, D, E>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>,
-  e: IO<Input, E>
-): IO<Input, [A, B, C, D, E]>;
-export function branch<Input, A, B, C, D>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>
-): IO<Input, [A, B, C, D]>;
-export function branch<Input, A, B, C>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>
-): IO<Input, [A, B, C]>;
-export function branch<Input, A, B>(
-  a: IO<Input, A>,
-  b: IO<Input, B>
-): IO<Input, [A, B]>;
-export function branch<Input, A>(a: IO<Input, A>): IO<Input, [A]>;
-export function branch<Input>(): IO<Input, []>;
-export function branch<Input, T>(...fn: IO<Input, T>[]): IO<Input, T[]>;
-
-export function branch(
-  ...modules: IO<unknown, unknown>[]
-): IO<unknown, unknown> {
+export function branch<Input, Outputs extends unknown[]>(
+  modules: Branch<Input, Outputs>
+): IO<Input, Outputs> {
   return async (input) => {
     const promises = modules.map((module) => module(input));
-    return Promise.all(promises);
+    const outputs = await Promise.all(promises);
+    return outputs as Outputs;
   };
 }

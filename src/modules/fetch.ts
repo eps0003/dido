@@ -5,7 +5,10 @@ export function fetch<Input>(
   options: IO<Input, RequestInit | undefined> = literal(undefined)
 ): IO<Input, [response: Response, input: Input]> {
   return async (input) => {
-    const [req, opt] = await branch(request, options)(input);
+    const [req, opt] = await branch<
+      Input,
+      [RequestInfo, RequestInit | undefined]
+    >([request, options])(input);
     const res = await global.fetch(req, opt);
     return [res, input];
   };

@@ -7,11 +7,10 @@ export function writeFile<Input>(props: {
   options?: IO<Input, WriteFileOptions>;
 }): IO<Input, Input> {
   return async (input) => {
-    const [path, data, options] = await branch(
-      props.path,
-      props.data,
-      props.options ?? literal(undefined)
-    )(input);
+    const [path, data, options] = await branch<
+      Input,
+      [string, string, WriteFileOptions | undefined]
+    >([props.path, props.data, props.options ?? literal(undefined)])(input);
     fs.writeFile(path, data, options);
     return input;
   };
