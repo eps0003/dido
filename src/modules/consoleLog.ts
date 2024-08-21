@@ -18,7 +18,7 @@ import { IO, fork, identity, pipe } from "../index";
  */
 
 export function consoleLog<Input>(
-  message: IO<Input, any> = identity()
+  message: IO<Input, unknown> = identity()
 ): IO<Input, Input> {
   return fork(pipe(message, console.log));
 }
