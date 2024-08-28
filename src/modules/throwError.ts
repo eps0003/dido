@@ -1,6 +1,6 @@
-import { IO } from "../index";
+import { Fn } from "../index";
 
-export function throwError<Input>(error: IO<Input, unknown>): IO<Input, never> {
+export function throwError<Input>(error: Fn<Input, unknown>): Fn<Input, never> {
   return async (input) => {
     throw await error(input);
   };

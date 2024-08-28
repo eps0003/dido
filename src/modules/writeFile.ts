@@ -1,11 +1,11 @@
 import { promises as fs, WriteFileOptions } from "fs";
-import { branch, IO, literal } from "../index";
+import { branch, Fn, literal } from "../index";
 
 export function writeFile<Input>(props: {
-  path: IO<Input, string>;
-  data: IO<Input, string>;
-  options?: IO<Input, WriteFileOptions>;
-}): IO<Input, Input> {
+  path: Fn<Input, string>;
+  data: Fn<Input, string>;
+  options?: Fn<Input, WriteFileOptions>;
+}): Fn<Input, Input> {
   return async (input) => {
     const [path, data, options] = await branch<
       Input,

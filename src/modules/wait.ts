@@ -1,6 +1,6 @@
-import { IO } from "../index";
+import { Fn } from "../index";
 
-export function wait<Input>(seconds: IO<Input, number>): IO<Input, Input> {
+export function wait<Input>(seconds: Fn<Input, number>): Fn<Input, Input> {
   return async (input) => {
     const secs = await seconds(input);
     await new Promise((resolve) => setTimeout(resolve, secs * 1000));

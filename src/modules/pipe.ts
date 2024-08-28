@@ -1,11 +1,11 @@
-import { IO } from "../index";
+import { Fn } from "../index";
 
 export type Pipe<Values extends unknown[]> = Values extends [
   infer A,
   infer B,
   ...infer Rest
 ]
-  ? [IO<A, B>, ...Pipe<[B, ...Rest]>]
+  ? [Fn<A, B>, ...Pipe<[B, ...Rest]>]
   : [];
 
 export type PipeInput<Values extends unknown[]> = Values extends [
@@ -24,7 +24,7 @@ export type PipeOutput<Values extends unknown[]> = Values extends [
 
 export function pipe<Values extends unknown[]>(
   modules: Pipe<Values>
-): IO<PipeInput<Values>, PipeOutput<Values>> {
+): Fn<PipeInput<Values>, PipeOutput<Values>> {
   return async (input) => {
     let output: Values[number] = input;
     for (const module of modules) {

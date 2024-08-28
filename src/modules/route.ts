@@ -1,24 +1,24 @@
-import { IO, literal } from "../index";
+import { Fn, literal } from "../index";
 
 export function route<Input, Output>(props: {
-  predicate: IO<Input, boolean>;
-  onTrue: IO<Input, Output>;
-}): IO<Input, Input | Output>;
+  predicate: Fn<Input, boolean>;
+  onTrue: Fn<Input, Output>;
+}): Fn<Input, Input | Output>;
 export function route<Input, Output>(props: {
-  predicate: IO<Input, boolean>;
-  onFalse: IO<Input, Output>;
-}): IO<Input, Input | Output>;
+  predicate: Fn<Input, boolean>;
+  onFalse: Fn<Input, Output>;
+}): Fn<Input, Input | Output>;
 export function route<Input, TrueOutput, FalseOutput>(props: {
-  predicate: IO<Input, boolean>;
-  onTrue: IO<Input, TrueOutput>;
-  onFalse: IO<Input, FalseOutput>;
-}): IO<Input, TrueOutput | FalseOutput>;
+  predicate: Fn<Input, boolean>;
+  onTrue: Fn<Input, TrueOutput>;
+  onFalse: Fn<Input, FalseOutput>;
+}): Fn<Input, TrueOutput | FalseOutput>;
 
 export function route(props: {
-  predicate: IO<unknown, boolean>;
-  onTrue?: IO<unknown, unknown>;
-  onFalse?: IO<unknown, unknown>;
-}): IO<unknown, unknown> {
+  predicate: Fn<unknown, boolean>;
+  onTrue?: Fn<unknown, unknown>;
+  onFalse?: Fn<unknown, unknown>;
+}): Fn<unknown, unknown> {
   return async (input) => {
     if (await props.predicate(input)) {
       if (props.onTrue) {

@@ -1,4 +1,4 @@
-import { IO } from "../index";
+import { Fn } from "../index";
 
 /**
  * Returns a boolean depending on if every element in the input array pass the predicate.
@@ -13,8 +13,8 @@ import { IO } from "../index";
  * await pipeline([2, 4, 7]); // false
  */
 export function every<Input>(
-  predicate: IO<Input, boolean>
-): IO<Input[], boolean> {
+  predicate: Fn<Input, boolean>
+): Fn<Input[], boolean> {
   return async (input) => {
     const promises = input.map(predicate);
     const results = await Promise.all(promises);

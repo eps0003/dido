@@ -1,4 +1,4 @@
-import { IO, identity } from "../index";
+import { Fn, identity } from "../index";
 
 /**
  * Logs the result of the module to the console if specified, otherwise logs the input to the console.
@@ -18,8 +18,8 @@ import { IO, identity } from "../index";
  */
 
 export function consoleLog<Input>(
-  message: IO<Input, unknown> = identity()
-): IO<Input, Input> {
+  message: Fn<Input, unknown> = identity()
+): Fn<Input, Input> {
   return async (input) => {
     console.log(await message(input));
     return input;

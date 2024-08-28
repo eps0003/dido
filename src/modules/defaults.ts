@@ -1,4 +1,4 @@
-import { IO, OptionalProps } from "../index";
+import { Fn, OptionalProps } from "../index";
 
 /**
  * Provides default values to all optional parameters in the input.
@@ -19,8 +19,8 @@ import { IO, OptionalProps } from "../index";
  * // { optional1: 'a', optional2: 'b', required: 'a' }
  */
 export function defaults<Input extends Record<string, unknown>>(
-  module: IO<Input, OptionalProps<Input>>
-): IO<Input, Required<Input>> {
+  module: Fn<Input, OptionalProps<Input>>
+): Fn<Input, Required<Input>> {
   return async (input) => {
     return {
       ...(await module(input)),

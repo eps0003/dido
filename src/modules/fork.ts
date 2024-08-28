@@ -1,4 +1,4 @@
-import { IO } from "../index";
+import { Fn } from "../index";
 
 /**
  * Processes modules in parallel, returning the input once complete.
@@ -7,8 +7,8 @@ import { IO } from "../index";
  * @returns Input
  */
 export function fork<Input>(
-  ...modules: IO<Input, unknown>[]
-): IO<Input, Input> {
+  ...modules: Fn<Input, unknown>[]
+): Fn<Input, Input> {
   return async (input) => {
     const promises = modules.map((module) => module(input));
     await Promise.all(promises);

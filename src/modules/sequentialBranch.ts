@@ -1,4 +1,4 @@
-import { IO } from "../index";
+import { Fn } from "../index";
 
 /**
  * Processes modules concurrently, returning the output of all modules.
@@ -34,24 +34,24 @@ export function sequentialBranch<
   O,
   P
 >(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>,
-  e: IO<Input, E>,
-  f: IO<Input, F>,
-  g: IO<Input, G>,
-  h: IO<Input, H>,
-  i: IO<Input, I>,
-  j: IO<Input, J>,
-  k: IO<Input, K>,
-  l: IO<Input, L>,
-  m: IO<Input, M>,
-  n: IO<Input, N>,
-  o: IO<Input, O>,
-  p: IO<Input, P>,
-  ...fn: IO<Input, unknown>[]
-): IO<Input, [A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, ...unknown[]]>;
+  a: Fn<Input, A>,
+  b: Fn<Input, B>,
+  c: Fn<Input, C>,
+  d: Fn<Input, D>,
+  e: Fn<Input, E>,
+  f: Fn<Input, F>,
+  g: Fn<Input, G>,
+  h: Fn<Input, H>,
+  i: Fn<Input, I>,
+  j: Fn<Input, J>,
+  k: Fn<Input, K>,
+  l: Fn<Input, L>,
+  m: Fn<Input, M>,
+  n: Fn<Input, N>,
+  o: Fn<Input, O>,
+  p: Fn<Input, P>,
+  ...fn: Fn<Input, unknown>[]
+): Fn<Input, [A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, ...unknown[]]>;
 export function sequentialBranch<
   Input,
   A,
@@ -70,22 +70,22 @@ export function sequentialBranch<
   N,
   O
 >(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>,
-  e: IO<Input, E>,
-  f: IO<Input, F>,
-  g: IO<Input, G>,
-  h: IO<Input, H>,
-  i: IO<Input, I>,
-  j: IO<Input, J>,
-  k: IO<Input, K>,
-  l: IO<Input, L>,
-  m: IO<Input, M>,
-  n: IO<Input, N>,
-  o: IO<Input, O>
-): IO<Input, [A, B, C, D, E, F, G, H, I, J, K, L, M, N, O]>;
+  a: Fn<Input, A>,
+  b: Fn<Input, B>,
+  c: Fn<Input, C>,
+  d: Fn<Input, D>,
+  e: Fn<Input, E>,
+  f: Fn<Input, F>,
+  g: Fn<Input, G>,
+  h: Fn<Input, H>,
+  i: Fn<Input, I>,
+  j: Fn<Input, J>,
+  k: Fn<Input, K>,
+  l: Fn<Input, L>,
+  m: Fn<Input, M>,
+  n: Fn<Input, N>,
+  o: Fn<Input, O>
+): Fn<Input, [A, B, C, D, E, F, G, H, I, J, K, L, M, N, O]>;
 export function sequentialBranch<
   Input,
   A,
@@ -103,144 +103,144 @@ export function sequentialBranch<
   M,
   N
 >(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>,
-  e: IO<Input, E>,
-  f: IO<Input, F>,
-  g: IO<Input, G>,
-  h: IO<Input, H>,
-  i: IO<Input, I>,
-  j: IO<Input, J>,
-  k: IO<Input, K>,
-  l: IO<Input, L>,
-  m: IO<Input, M>,
-  n: IO<Input, N>
-): IO<Input, [A, B, C, D, E, F, G, H, I, J, K, L, M, N]>;
+  a: Fn<Input, A>,
+  b: Fn<Input, B>,
+  c: Fn<Input, C>,
+  d: Fn<Input, D>,
+  e: Fn<Input, E>,
+  f: Fn<Input, F>,
+  g: Fn<Input, G>,
+  h: Fn<Input, H>,
+  i: Fn<Input, I>,
+  j: Fn<Input, J>,
+  k: Fn<Input, K>,
+  l: Fn<Input, L>,
+  m: Fn<Input, M>,
+  n: Fn<Input, N>
+): Fn<Input, [A, B, C, D, E, F, G, H, I, J, K, L, M, N]>;
 export function sequentialBranch<Input, A, B, C, D, E, F, G, H, I, J, K, L, M>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>,
-  e: IO<Input, E>,
-  f: IO<Input, F>,
-  g: IO<Input, G>,
-  h: IO<Input, H>,
-  i: IO<Input, I>,
-  j: IO<Input, J>,
-  k: IO<Input, K>,
-  l: IO<Input, L>,
-  m: IO<Input, M>
-): IO<Input, [A, B, C, D, E, F, G, H, I, J, K, L, M]>;
+  a: Fn<Input, A>,
+  b: Fn<Input, B>,
+  c: Fn<Input, C>,
+  d: Fn<Input, D>,
+  e: Fn<Input, E>,
+  f: Fn<Input, F>,
+  g: Fn<Input, G>,
+  h: Fn<Input, H>,
+  i: Fn<Input, I>,
+  j: Fn<Input, J>,
+  k: Fn<Input, K>,
+  l: Fn<Input, L>,
+  m: Fn<Input, M>
+): Fn<Input, [A, B, C, D, E, F, G, H, I, J, K, L, M]>;
 export function sequentialBranch<Input, A, B, C, D, E, F, G, H, I, J, K, L>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>,
-  e: IO<Input, E>,
-  f: IO<Input, F>,
-  g: IO<Input, G>,
-  h: IO<Input, H>,
-  i: IO<Input, I>,
-  j: IO<Input, J>,
-  k: IO<Input, K>,
-  l: IO<Input, L>
-): IO<Input, [A, B, C, D, E, F, G, H, I, J, K, L]>;
+  a: Fn<Input, A>,
+  b: Fn<Input, B>,
+  c: Fn<Input, C>,
+  d: Fn<Input, D>,
+  e: Fn<Input, E>,
+  f: Fn<Input, F>,
+  g: Fn<Input, G>,
+  h: Fn<Input, H>,
+  i: Fn<Input, I>,
+  j: Fn<Input, J>,
+  k: Fn<Input, K>,
+  l: Fn<Input, L>
+): Fn<Input, [A, B, C, D, E, F, G, H, I, J, K, L]>;
 export function sequentialBranch<Input, A, B, C, D, E, F, G, H, I, J, K>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>,
-  e: IO<Input, E>,
-  f: IO<Input, F>,
-  g: IO<Input, G>,
-  h: IO<Input, H>,
-  i: IO<Input, I>,
-  j: IO<Input, J>,
-  k: IO<Input, K>
-): IO<Input, [A, B, C, D, E, F, G, H, I, J, K]>;
+  a: Fn<Input, A>,
+  b: Fn<Input, B>,
+  c: Fn<Input, C>,
+  d: Fn<Input, D>,
+  e: Fn<Input, E>,
+  f: Fn<Input, F>,
+  g: Fn<Input, G>,
+  h: Fn<Input, H>,
+  i: Fn<Input, I>,
+  j: Fn<Input, J>,
+  k: Fn<Input, K>
+): Fn<Input, [A, B, C, D, E, F, G, H, I, J, K]>;
 export function sequentialBranch<Input, A, B, C, D, E, F, G, H, I, J>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>,
-  e: IO<Input, E>,
-  f: IO<Input, F>,
-  g: IO<Input, G>,
-  h: IO<Input, H>,
-  i: IO<Input, I>,
-  j: IO<Input, J>
-): IO<Input, [A, B, C, D, E, F, G, H, I, J]>;
+  a: Fn<Input, A>,
+  b: Fn<Input, B>,
+  c: Fn<Input, C>,
+  d: Fn<Input, D>,
+  e: Fn<Input, E>,
+  f: Fn<Input, F>,
+  g: Fn<Input, G>,
+  h: Fn<Input, H>,
+  i: Fn<Input, I>,
+  j: Fn<Input, J>
+): Fn<Input, [A, B, C, D, E, F, G, H, I, J]>;
 export function sequentialBranch<Input, A, B, C, D, E, F, G, H, I>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>,
-  e: IO<Input, E>,
-  f: IO<Input, F>,
-  g: IO<Input, G>,
-  h: IO<Input, H>,
-  i: IO<Input, I>
-): IO<Input, [A, B, C, D, E, F, G, H, I]>;
+  a: Fn<Input, A>,
+  b: Fn<Input, B>,
+  c: Fn<Input, C>,
+  d: Fn<Input, D>,
+  e: Fn<Input, E>,
+  f: Fn<Input, F>,
+  g: Fn<Input, G>,
+  h: Fn<Input, H>,
+  i: Fn<Input, I>
+): Fn<Input, [A, B, C, D, E, F, G, H, I]>;
 export function sequentialBranch<Input, A, B, C, D, E, F, G, H>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>,
-  e: IO<Input, E>,
-  f: IO<Input, F>,
-  g: IO<Input, G>,
-  h: IO<Input, H>
-): IO<Input, [A, B, C, D, E, F, G, H]>;
+  a: Fn<Input, A>,
+  b: Fn<Input, B>,
+  c: Fn<Input, C>,
+  d: Fn<Input, D>,
+  e: Fn<Input, E>,
+  f: Fn<Input, F>,
+  g: Fn<Input, G>,
+  h: Fn<Input, H>
+): Fn<Input, [A, B, C, D, E, F, G, H]>;
 export function sequentialBranch<Input, A, B, C, D, E, F, G>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>,
-  e: IO<Input, E>,
-  f: IO<Input, F>,
-  g: IO<Input, G>
-): IO<Input, [A, B, C, D, E, F, G]>;
+  a: Fn<Input, A>,
+  b: Fn<Input, B>,
+  c: Fn<Input, C>,
+  d: Fn<Input, D>,
+  e: Fn<Input, E>,
+  f: Fn<Input, F>,
+  g: Fn<Input, G>
+): Fn<Input, [A, B, C, D, E, F, G]>;
 export function sequentialBranch<Input, A, B, C, D, E, F>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>,
-  e: IO<Input, E>,
-  f: IO<Input, F>
-): IO<Input, [A, B, C, D, E, F]>;
+  a: Fn<Input, A>,
+  b: Fn<Input, B>,
+  c: Fn<Input, C>,
+  d: Fn<Input, D>,
+  e: Fn<Input, E>,
+  f: Fn<Input, F>
+): Fn<Input, [A, B, C, D, E, F]>;
 export function sequentialBranch<Input, A, B, C, D, E>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>,
-  e: IO<Input, E>
-): IO<Input, [A, B, C, D, E]>;
+  a: Fn<Input, A>,
+  b: Fn<Input, B>,
+  c: Fn<Input, C>,
+  d: Fn<Input, D>,
+  e: Fn<Input, E>
+): Fn<Input, [A, B, C, D, E]>;
 export function sequentialBranch<Input, A, B, C, D>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>,
-  d: IO<Input, D>
-): IO<Input, [A, B, C, D]>;
+  a: Fn<Input, A>,
+  b: Fn<Input, B>,
+  c: Fn<Input, C>,
+  d: Fn<Input, D>
+): Fn<Input, [A, B, C, D]>;
 export function sequentialBranch<Input, A, B, C>(
-  a: IO<Input, A>,
-  b: IO<Input, B>,
-  c: IO<Input, C>
-): IO<Input, [A, B, C]>;
+  a: Fn<Input, A>,
+  b: Fn<Input, B>,
+  c: Fn<Input, C>
+): Fn<Input, [A, B, C]>;
 export function sequentialBranch<Input, A, B>(
-  a: IO<Input, A>,
-  b: IO<Input, B>
-): IO<Input, [A, B]>;
-export function sequentialBranch<Input, A>(a: IO<Input, A>): IO<Input, [A]>;
-export function sequentialBranch<Input>(): IO<Input, []>;
+  a: Fn<Input, A>,
+  b: Fn<Input, B>
+): Fn<Input, [A, B]>;
+export function sequentialBranch<Input, A>(a: Fn<Input, A>): Fn<Input, [A]>;
+export function sequentialBranch<Input>(): Fn<Input, []>;
 export function sequentialBranch<Input, T>(
-  ...fn: IO<Input, T>[]
-): IO<Input, T[]>;
+  ...fn: Fn<Input, T>[]
+): Fn<Input, T[]>;
 
 export function sequentialBranch(
-  ...modules: IO<unknown, unknown>[]
-): IO<unknown, unknown> {
+  ...modules: Fn<unknown, unknown>[]
+): Fn<unknown, unknown> {
   return async (input) => {
     const allOutputs: unknown[] = [];
     for (const module of modules) {

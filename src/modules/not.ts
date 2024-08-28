@@ -1,6 +1,6 @@
-import { IO } from "../index";
+import { Fn } from "../index";
 
-export function not<Input>(module: IO<Input, boolean>): IO<Input, boolean> {
+export function not<Input>(module: Fn<Input, boolean>): Fn<Input, boolean> {
   return async (input) => {
     return !(await module(input));
   };

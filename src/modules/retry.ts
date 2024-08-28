@@ -1,13 +1,13 @@
-import { IO } from "../index";
+import { Fn } from "../index";
 
 export class RetryError extends Error {}
 
 export function retry<Input, Output>(props: {
-  module: IO<Input, Output>;
-  maxRetries?: IO<Input, number>;
-  retryAllErrors?: IO<Input, boolean>;
-  onRetry?: IO<[input: Input, error: unknown, retries: number], Input>;
-}): IO<Input, Output> {
+  module: Fn<Input, Output>;
+  maxRetries?: Fn<Input, number>;
+  retryAllErrors?: Fn<Input, boolean>;
+  onRetry?: Fn<[input: Input, error: unknown, retries: number], Input>;
+}): Fn<Input, Output> {
   return async (input) => {
     let retries = 0;
     let maxRetries = 3;

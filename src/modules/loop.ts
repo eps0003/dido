@@ -1,9 +1,9 @@
-import { IO } from "../index";
+import { Fn } from "../index";
 
 export function loop<Input>(props: {
-  predicate: IO<[input: Input, iterations: number], boolean>;
-  onLoop?: IO<[input: Input, iterations: number], Input>;
-}): IO<Input, Input> {
+  predicate: Fn<[input: Input, iterations: number], boolean>;
+  onLoop?: Fn<[input: Input, iterations: number], Input>;
+}): Fn<Input, Input> {
   return async (input) => {
     let iterations = 0;
 

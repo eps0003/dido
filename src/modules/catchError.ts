@@ -1,4 +1,4 @@
-import { IO } from "../index";
+import { Fn } from "../index";
 
 /**
  * Catches and handles thrown errors.
@@ -17,9 +17,9 @@ import { IO } from "../index";
  * await pipeline("Hello World!"); // error caught
  */
 export function catchError<Input, Output>(props: {
-  module: IO<Input, Output>;
-  errorHandler: IO<[input: Input, error: unknown], Output>;
-}): IO<Input, Output> {
+  module: Fn<Input, Output>;
+  errorHandler: Fn<[input: Input, error: unknown], Output>;
+}): Fn<Input, Output> {
   return async (input) => {
     try {
       return await props.module(input);

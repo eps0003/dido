@@ -1,10 +1,10 @@
-import { IO } from "../index";
+import { Fn } from "../index";
 
 export type Branch<Input, Outputs extends unknown[]> = Outputs extends [
   infer Output,
   ...infer Rest
 ]
-  ? [IO<Input, Output>, ...Branch<Input, Rest>]
+  ? [Fn<Input, Output>, ...Branch<Input, Rest>]
   : [];
 
 /**
@@ -24,7 +24,7 @@ export type Branch<Input, Outputs extends unknown[]> = Outputs extends [
  */
 export function branch<Input, Outputs extends unknown[]>(
   modules: Branch<Input, Outputs>
-): IO<Input, Outputs> {
+): Fn<Input, Outputs> {
   return async (input) => {
     const promises = modules.map((module) => module(input));
     const outputs = await Promise.all(promises);

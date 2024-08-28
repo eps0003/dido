@@ -1,6 +1,6 @@
-export type IO<Input, Output> = (input: Input) => Output | Promise<Output>;
+export type Fn<Input, Output> = (input: Input) => Output | Promise<Output>;
 
-export type ArrayIO<Input, Output> = IO<
+export type ArrayFn<Input, Output> = Fn<
   [value: Input, index: number, array: Input[]],
   Output
 >;

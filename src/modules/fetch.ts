@@ -1,9 +1,9 @@
-import { IO, branch, literal } from "../index";
+import { Fn, branch, literal } from "../index";
 
 export function fetch<Input>(
-  request: IO<Input, RequestInfo>,
-  options: IO<Input, RequestInit | undefined> = literal(undefined)
-): IO<Input, [response: Response, input: Input]> {
+  request: Fn<Input, RequestInfo>,
+  options: Fn<Input, RequestInit | undefined> = literal(undefined)
+): Fn<Input, [response: Response, input: Input]> {
   return async (input) => {
     const [req, opt] = await branch<
       Input,

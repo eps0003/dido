@@ -1,5 +1,5 @@
-import { IO } from "../index";
+import { Fn } from "../index";
 
-export function identity<Input>(): IO<Input, Input> {
+export function identity<Input>(): Fn<Input, Input> {
   return (input) => input;
 }

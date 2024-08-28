@@ -1,4 +1,4 @@
-import { ArrayIO, IO, map } from "../index";
+import { ArrayFn, Fn, map } from "../index";
 
 /**
  * Filters the input array using the predicate.
@@ -12,8 +12,8 @@ import { ArrayIO, IO, map } from "../index";
  * await pipeline([1, 2, 3, 4, 5, 6]); // [ 1, 3, 5 ]
  */
 export function filter<Input>(
-  predicate: ArrayIO<Input, boolean>
-): IO<Input[], Input[]> {
+  predicate: ArrayFn<Input, boolean>
+): Fn<Input[], Input[]> {
   return async (input) => {
     const results = await map(predicate)(input);
     return input.filter((_, index) => results[index]);
